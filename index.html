@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fondo Crecemos Juntos · Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cj:#f15b2b;--cj2:#001d3d;--cj3:#ff8c5a;
+  --bg:#f5f2ee;--card:#fff;--text:#1a1411;--text2:#6b6560;--text3:#aaa09a;
+  --border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.06);
+  --ff:'DM Sans',sans-serif;--fs:'Fraunces',serif;--fm:'DM Mono',monospace;
+  --r:12px;--rl:16px;--rxl:20px;
+}
+html{background:var(--bg);}
+body{font-family:var(--ff);color:var(--text);min-height:100vh;background:var(--bg);}
+.page{max-width:700px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+.hero{background:var(--cj2);border-radius:var(--rxl);padding:2.25rem 2.25rem 2rem;margin-bottom:1.5rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(241,91,43,0.12);}
+.hero::after{content:'';position:absolute;left:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.03);}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(241,91,43,0.18);color:#f15b2b;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:1rem;}
+.hero h1{font-family:var(--fs);color:#fff;font-size:36px;font-weight:700;margin-bottom:.6rem;line-height:1.1;position:relative;}
+.hero h1 em{color:var(--cj3);font-style:italic;}
+.hero-desc{color:rgba(255,255,255,0.65);font-size:14px;line-height:1.75;max-width:500px;position:relative;margin-bottom:1.5rem;}
+.hero-desc strong{color:rgba(255,255,255,0.9);}
+.tabs{display:flex;gap:2px;border-bottom:1.5px solid var(--border2);margin-bottom:1.75rem;}
+.tab{background:none;border:none;font-family:var(--ff);font-size:13px;color:var(--text2);padding:10px 18px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1.5px;transition:color .15s;display:flex;align-items:center;gap:7px;}
+.tab:hover{color:var(--cj);}
+.tab.on{color:var(--cj);border-bottom-color:var(--cj);font-weight:600;}
+.tab svg{width:15px;height:15px;opacity:.7;}.tab.on svg{opacity:1;}
+.pnl{display:none;animation:up .22s ease;}.pnl.on{display:block;}
+@keyframes up{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.fsec{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin:0 0 1rem;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.frow.full{grid-template-columns:1fr;}
+@media(max-width:520px){.frow{grid-template-columns:1fr;}}
+.fld{display:flex;flex-direction:column;gap:6px;}
+.fld label{font-size:12px;font-weight:500;color:var(--text2);}
+.fld label span{color:var(--cj);}
+.fld input,.fld select,.fld textarea{font-family:var(--ff);font-size:13px;border-radius:var(--r);border:1px solid var(--border);background:var(--card);color:var(--text);padding:10px 13px;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;}
+.fld textarea{resize:vertical;min-height:90px;line-height:1.6;}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--cj);box-shadow:0 0 0 3px rgba(241,91,43,0.1);}
+.fld input.err,.fld select.err,.fld textarea.err{border-color:#e24b4a;box-shadow:0 0 0 3px rgba(226,75,74,0.08);}
+.emsg{font-size:11px;color:#e24b4a;display:none;margin-top:2px;}
+.emsg.show{display:block;}
+.divider{height:1px;background:var(--border2);margin:1.5rem 0;}
+.ia-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+@media(max-width:520px){.ia-grid{grid-template-columns:1fr;}}
+.ia-opt{border:1.5px solid var(--border);border-radius:var(--rl);padding:14px 16px;cursor:pointer;background:var(--card);position:relative;transition:all .15s;}
+.ia-opt:hover{border-color:var(--cj);}
+.ia-opt.on{border-color:var(--cj);background:rgba(241,91,43,0.04);}
+.ia-opt h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.ia-opt p{font-size:11px;color:var(--text2);line-height:1.5;}
+.ia-chk{position:absolute;top:12px;right:12px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.ia-opt.on .ia-chk{background:var(--cj);border-color:var(--cj);}
+.chk-wrap{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;}
+.chk-wrap input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--cj);cursor:pointer;}
+.chk-wrap label{font-size:12px;color:var(--text2);line-height:1.6;cursor:pointer;}
+.chk-wrap label a{color:var(--cj);text-decoration:none;}
+.upload-z{border:1.5px dashed var(--border);border-radius:var(--rl);padding:1.5rem;text-align:center;cursor:pointer;transition:border-color .15s;background:var(--bg);margin-bottom:14px;}
+.upload-z:hover{border-color:var(--cj);}
+.upload-z input{display:none;}
+.upload-z p{font-size:12px;color:var(--text2);margin-top:6px;}
+.firma-wrap{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px;}
+.firma-wrap canvas{display:block;width:100%;height:120px;cursor:crosshair;touch-action:none;}
+.firma-actions{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--border2);background:var(--bg);}
+.firma-actions button{font-family:var(--ff);font-size:11px;padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text2);cursor:pointer;}
+.sbtn{width:100%;padding:14px;background:var(--cj);color:#fff;border:none;border-radius:var(--r);font-family:var(--ff);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s,transform .1s;margin-top:8px;}
+.sbtn:hover{opacity:.92;}.sbtn:active{transform:scale(.99);}
+.sbtn:disabled{opacity:.45;cursor:not-allowed;}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alert{border-radius:var(--r);padding:.85rem 1rem;font-size:12px;line-height:1.6;display:flex;gap:9px;align-items:flex-start;margin-bottom:1rem;border:.5px solid transparent;}
+.alert.info{background:rgba(241,91,43,0.06);border-color:rgba(241,91,43,0.15);color:var(--text2);}
+.alert.warn{background:#fffbeb;border-color:#fde68a;color:#92400e;}
+.alert-icon{font-size:15px;flex-shrink:0;margin-top:1px;}
+.succ{text-align:center;padding:3rem 1.5rem;}
+.succ-ring{width:72px;height:72px;border-radius:50%;background:rgba(34,197,94,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:30px;color:#22c55e;}
+.succ h3{font-family:var(--fs);font-size:22px;font-weight:700;margin-bottom:.6rem;}
+.succ p{font-size:14px;color:var(--text2);margin-bottom:1.5rem;line-height:1.7;}
+.noeleg{text-align:center;padding:3rem 1.5rem;}
+.noeleg-ring{width:72px;height:72px;border-radius:50%;background:rgba(245,158,11,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:30px;color:#f59e0b;}
+.noeleg h3{font-family:var(--fs);font-size:20px;font-weight:700;margin-bottom:.6rem;color:#92400e;}
+.noeleg p{font-size:14px;color:var(--text2);margin-bottom:1.5rem;line-height:1.7;}
+.kai-wrap{display:flex;flex-direction:column;border-radius:var(--rl);overflow:hidden;border:1px solid var(--border2);height:520px;}
+.kai-hdr{background:var(--cj2);padding:1.1rem 1.35rem;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.kai-av{width:40px;height:40px;border-radius:50%;background:var(--cj);display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-weight:700;font-size:16px;color:#fff;flex-shrink:0;}
+.kai-info h4{font-size:14px;font-weight:500;color:#fff;margin-bottom:2px;}
+.kai-info p{font-size:11px;color:rgba(255,255,255,0.5);}
+.kai-status{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,0.5);}
+.pulse{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.4;}}
+.kai-msgs{flex:1;overflow-y:auto;padding:1.1rem;display:flex;flex-direction:column;gap:12px;background:#f5f2ee;scroll-behavior:smooth;}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:88%;}
+.msg.bot{align-self:flex-start;}.msg.usr{align-self:flex-end;flex-direction:row-reverse;}
+.msg-av{width:28px;height:28px;border-radius:50%;background:var(--cj);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;font-family:var(--fs);}
+.msg-av.u{background:var(--cj2);}
+.bubble{padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.65;}
+.msg.bot .bubble{background:#fff;color:var(--text);border-radius:16px 16px 16px 4px;border:1px solid var(--border2);}
+.msg.usr .bubble{background:var(--cj);color:#fff;border-radius:16px 16px 4px 16px;}
+.typing-dots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--text3);animation:td 1.2s infinite;margin:0 1px;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}.typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-5px);opacity:1;}}
+.kai-sugs{padding:.65rem 1rem;background:#f5f2ee;border-top:1px solid var(--border2);display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;}
+.sug{background:#fff;border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-family:var(--ff);font-size:11px;color:var(--text2);cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s;}
+.sug:hover{border-color:var(--cj);color:var(--cj);}
+.kai-inp-row{display:flex;gap:8px;padding:.85rem 1rem;background:#fff;border-top:1px solid var(--border2);flex-shrink:0;}
+.kai-inp{flex:1;font-family:var(--ff);font-size:13px;border:1px solid var(--border);border-radius:var(--r);padding:9px 13px;background:var(--bg);color:var(--text);transition:border-color .15s;}
+.kai-inp:focus{outline:none;border-color:var(--cj);}
+.send-btn{background:var(--cj);border:none;border-radius:var(--r);width:38px;height:38px;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .15s;}
+.send-btn:hover{opacity:.88;}.send-btn:disabled{opacity:.45;cursor:not-allowed;}
+.cond-list{display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem;}
+.cond-item{background:var(--card);border:1px solid var(--border2);border-radius:var(--rl);padding:1rem 1.1rem;display:flex;gap:12px;align-items:flex-start;}
+.cond-icon{width:36px;height:36px;border-radius:var(--r);background:rgba(241,91,43,0.08);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.cond-item h4{font-size:13px;font-weight:600;margin-bottom:3px;}
+.cond-item p{font-size:12px;color:var(--text2);line-height:1.55;}
+.humand-btn{display:inline-flex;align-items:center;gap:7px;background:var(--cj);color:#fff;font-size:13px;font-family:var(--ff);font-weight:500;padding:10px 20px;border-radius:var(--r);text-decoration:none;transition:opacity .15s;margin-top:1rem;}
+.humand-btn:hover{opacity:.9;}
+.admin-lock-wrap{background:var(--card);border-radius:var(--rl);border:1px solid var(--border2);padding:3rem 1.5rem;text-align:center;}
+.lock-icon{width:64px;height:64px;border-radius:50%;background:var(--bg);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:26px;color:var(--text3);}
+.admin-lock-wrap h3{font-family:var(--fs);font-size:18px;font-weight:700;margin-bottom:.5rem;}
+.admin-lock-wrap p{font-size:13px;color:var(--text2);margin-bottom:1.5rem;}
+.pin-row{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:.5rem;}
+.pin-inp{width:180px;font-family:var(--fm);font-size:15px;text-align:center;letter-spacing:.3em;border-radius:var(--r);border:1px solid var(--border);background:var(--bg);color:var(--text);padding:11px 14px;transition:border-color .15s;}
+.pin-inp:focus{outline:none;border-color:var(--cj);box-shadow:0 0 0 3px rgba(241,91,43,0.1);}
+.pin-btn{background:var(--cj);color:#fff;border:none;border-radius:var(--r);padding:11px 22px;font-family:var(--ff);font-size:13px;font-weight:600;cursor:pointer;}
+.pin-err{font-size:12px;color:#e24b4a;display:none;margin-top:4px;}
+.pin-err.show{display:block;}
+.admin-banner{background:rgba(241,91,43,0.07);border:.5px solid rgba(241,91,43,0.2);border-radius:var(--r);padding:.65rem 1rem;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--cj);margin-bottom:1rem;}
+.admin-out{background:none;border:1px solid var(--border);border-radius:var(--r);padding:7px 13px;font-family:var(--ff);font-size:12px;cursor:pointer;color:var(--text2);display:flex;align-items:center;gap:5px;margin-left:auto;transition:border-color .15s;}
+.admin-out:hover{border-color:var(--cj);color:var(--cj);}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.25rem;}
+.kpi{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:.9rem 1rem;}
+.kpi-l{font-size:11px;color:var(--text2);margin-bottom:4px;line-height:1.3;}
+.kpi-v{font-size:24px;font-weight:700;line-height:1;}
+.kpi-v.accent{color:var(--cj);}.kpi-v.green{color:#22c55e;}.kpi-v.blue{color:#3b82f6;}
+.kpi-sub{font-size:11px;color:var(--text3);margin-top:3px;}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem;}
+@media(max-width:520px){.chart-row{grid-template-columns:1fr;}}
+.chart-box{background:var(--card);border:1px solid var(--border2);border-radius:var(--rl);padding:1rem;}
+.chart-box h4{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.85rem;}
+.country-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem;}
+.cc{background:var(--card);border:1px solid var(--border2);border-radius:var(--rl);padding:1rem;}
+.cc-flag{font-size:20px;margin-bottom:4px;}
+.cc-name{font-size:12px;font-weight:600;margin-bottom:8px;}
+.cc-bar{height:4px;background:var(--border2);border-radius:20px;overflow:hidden;margin-bottom:5px;}
+.cc-fill{height:100%;border-radius:20px;background:var(--cj);}
+.cc-stats{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);}
+.sheet-link{background:var(--bg);border:1px solid var(--border2);border-radius:var(--rl);padding:1.25rem;text-align:center;margin-bottom:1.25rem;}
+.sheet-link p{font-size:13px;color:var(--text2);margin-bottom:.75rem;}
+.sheet-link a{display:inline-flex;align-items:center;gap:7px;background:var(--cj2);color:#fff;text-decoration:none;padding:9px 20px;border-radius:var(--r);font-size:12px;font-weight:500;transition:opacity .15s;}
+.sheet-link a:hover{opacity:.9;}
+.wbox{background:var(--card);border:1px solid var(--border2);border-radius:var(--rl);padding:1.25rem;margin-bottom:1rem;}
+.wbox h4{font-size:13px;font-weight:600;margin-bottom:.4rem;display:flex;align-items:center;gap:7px;}
+.wbox p{font-size:12px;color:var(--text2);margin-bottom:.85rem;line-height:1.55;}
+.abt{background:var(--cj);color:#fff;border:none;border-radius:var(--r);padding:9px 18px;font-family:var(--ff);font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:opacity .15s;}
+.abt:hover{opacity:.9;}.abt.sec{background:var(--cj2);}
+.abt:disabled{opacity:.45;cursor:not-allowed;}
+.smsg{font-size:12px;padding:7px 10px;border-radius:var(--r);margin-top:8px;display:none;border:.5px solid transparent;}
+.smsg.ok{background:rgba(34,197,94,0.08);color:#16a34a;border-color:rgba(34,197,94,0.18);display:block;}
+.smsg.err{background:rgba(239,68,68,0.08);color:#dc2626;border-color:rgba(239,68,68,0.18);display:block;}
+.budget-bars{display:flex;flex-direction:column;gap:10px;margin-bottom:1.25rem;}
+.bbar-item{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:.85rem 1rem;}
+.bbar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.bbar-top span{font-size:12px;color:var(--text2);}
+.bbar-top strong{font-size:13px;color:var(--text);}
+.bbar{height:8px;background:var(--border2);border-radius:20px;overflow:hidden;}
+.bbar-fill{height:100%;border-radius:20px;transition:width .6s ease;}
+.bbar-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:5px;}
+.sec{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin:0 0 .85rem;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">🌱 Fondo Educativo · Connect</div>
+    <h1>Fondo <em>Crecemos Juntos</em></h1>
+    <p class="hero-desc">
+      <strong>CONNECT</strong> se preocupa por tu desarrollo y crecimiento profesional.
+      El Fondo Crecemos Juntos es nuestra forma de impulsar tu desarrollo profesional
+      y abrir nuevas oportunidades para tu futuro.<br/><br/>
+      El aprendizaje es un viaje que dura toda la vida. Por esa razón,
+      <strong>CONNECT</strong> ofrece este programa de reembolso de matrícula
+      a los colaboradores que se inscriben en cursos o certificaciones educativas
+      relacionadas con su puesto actual o que creen una oportunidad de crecimiento.
+    </p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab on" onclick="T('form',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      Solicitar
+    </button>
+
+    <button class="tab" onclick="T('info',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      Información
+    </button>
+    <button class="tab" onclick="T('admin',this)" style="margin-left:auto;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      Admin
+    </button>
+  </div>
+
+  <!-- FORM TAB -->
+  <div class="pnl on" id="tab-form">
+    <div id="form-view">
+      <p class="fsec">Datos personales</p>
+      <div class="frow">
+        <div class="fld">
+          <label>Nombre y Apellidos <span>*</span></label>
+          <input type="text" id="fn" placeholder="Tu nombre completo"/>
+          <span class="emsg" id="en">Campo requerido</span>
+        </div>
+        <div class="fld">
+          <label>Correo corporativo <span>*</span></label>
+          <input type="email" id="fe" placeholder="nombre@connect.inc"/>
+          <span class="emsg" id="ee">Correo inválido</span>
+        </div>
+        <div class="fld">
+          <label>País <span>*</span></label>
+          <select id="fp" onchange="actualizarAreas()">
+            <option value="">Selecciona tu país</option>
+            <option>Colombia</option><option>Costa Rica</option>
+            <option>Panamá</option><option>Puerto Rico</option><option>México</option>
+          </select>
+          <span class="emsg" id="ep">Selecciona un país</span>
+        </div>
+        <div class="fld">
+          <label>Área <span>*</span></label>
+          <select id="farea" onchange="document.getElementById('earea').classList.remove('show')">
+            <option value="">Selecciona primero tu país</option>
+          </select>
+          <span class="emsg" id="earea">Selecciona un área</span>
+        </div>
+        <div class="fld">
+          <label>Puesto actual <span>*</span></label>
+          <input type="text" id="fcargo" placeholder="Ej. Product Manager"/>
+          <span class="emsg" id="ecargo">Campo requerido</span>
+        </div>
+        <div class="fld">
+          <label>Fecha de ingreso a Connect <span>*</span></label>
+          <input type="date" id="fingreso"/>
+          <span class="emsg" id="eingreso">Selecciona una fecha</span>
+        </div>
+        <div class="fld">
+          <label>Fecha de solicitud <span>*</span></label>
+          <input type="date" id="fsolicitud"/>
+          <span class="emsg" id="esolicitud">Selecciona una fecha</span>
+        </div>
+      </div>
+      <div class="frow full">
+        <div class="fld" style="position:relative;">
+          <label>Nombre de tu supervisor / jefe directo <span>*</span></label>
+          <input type="text" id="fsupervisor" placeholder="Escribe el nombre de tu supervisor..." autocomplete="off" oninput="buscarSupervisor(this.value)" onblur="setTimeout(function(){document.getElementById('sup-list').style.display='none'},200)"/>
+          <div id="sup-list" style="display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:var(--r);box-shadow:0 4px 12px rgba(0,0,0,0.1);z-index:100;max-height:200px;overflow-y:auto;"></div>
+          <input type="hidden" id="fsupervisor-email"/>
+          <span class="emsg" id="esupervisor">Campo requerido</span>
+        </div>
+      </div>
+      <div id="warn-antiguedad" class="alert warn" style="display:none;">
+        <span class="alert-icon">⚠️</span>
+        <div>Debes tener al menos <strong>1 año de antigüedad</strong> en Connect para aplicar al Fondo.</div>
+      </div>
+      <div class="divider"></div>
+      <p class="fsec">Tu motivación</p>
+      <div class="frow full">
+        <div class="fld">
+          <label>En un párrafo, cuéntanos cuál es tu motivación o interés en solicitar el Fondo Crecemos Juntos <span>*</span></label>
+          <textarea id="fmotivacion" placeholder="Describe tu motivación para solicitar este fondo..." style="min-height:100px;"></textarea>
+          <span class="emsg" id="emotivacion">Campo requerido</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <p class="fsec">¿Está este curso relacionado con IA?</p>
+      <div class="ia-grid">
+        <div class="ia-opt on" id="opt-ia" onclick="setIA(true)">
+          <h4>Sí, es curso de IA</h4>
+          <p>Machine learning, automatización, inteligencia artificial aplicada</p>
+          <div class="ia-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="ia-opt" id="opt-noia" onclick="setIA(false)">
+          <h4>No, es desarrollo profesional</h4>
+          <p>Certificaciones, diplomados o especializaciones relacionadas al rol</p>
+          <div class="ia-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <p class="fsec">Información del programa</p>
+      <div class="frow">
+        <div class="fld">
+          <label>Nombre del curso / certificación <span>*</span></label>
+          <input type="text" id="fcurso" placeholder="Nombre completo del programa"/>
+          <span class="emsg" id="ecurso">Campo requerido</span>
+        </div>
+        <div class="fld">
+          <label>Institución o centro educativo <span>*</span></label>
+          <input type="text" id="finst" placeholder="Ej. Coursera, Universidad..."/>
+          <span class="emsg" id="einst">Campo requerido</span>
+        </div>
+        <div class="fld">
+          <label>Fecha de inicio del curso <span>*</span></label>
+          <input type="date" id="finicio"/>
+          <span class="emsg" id="einicio">Selecciona una fecha</span>
+        </div>
+        <div class="fld">
+          <label>Fecha de terminación del curso <span>*</span></label>
+          <input type="date" id="ffin"/>
+          <span class="emsg" id="efin">Selecciona una fecha</span>
+        </div>
+        <div class="fld">
+          <label>Cantidad solicitada (USD) <span>*</span></label>
+          <input type="number" id="fmonto" placeholder="Ej. 500" min="0" max="1500"/>
+          <span class="emsg" id="emonto">Ingresa un monto válido (máx. $1,500)</span>
+        </div>
+      </div>
+
+      <!-- CAMPO LINK DRIVE -->
+      <div class="fld" style="margin-bottom:14px;">
+        <label>Link del documento del curso / certificación <span>*</span></label>
+        <p style="font-size:11px;color:var(--text2);margin-bottom:6px;line-height:1.6;">
+          Sube el pensum o información del curso a tu Google Drive, compártelo como <strong>"Cualquier persona con el link"</strong> y pega el link aquí.
+        </p>
+        <input type="url" id="fdoclink" placeholder="https://drive.google.com/file/d/..."/>
+        <span class="emsg" id="edoclink">Ingresa el link del documento del curso</span>
+      </div>
+
+      <div class="frow full">
+        <div class="fld">
+          <label>Observaciones / comentarios</label>
+          <textarea id="fobs" placeholder="Información adicional relevante..."></textarea>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <p class="fsec">Compromiso y firma</p>
+      <div class="chk-wrap">
+        <input type="checkbox" id="fcheck" onchange="checkEleg()"/>
+        <label for="fcheck">Reconozco que he leído y cumplo con todos los requisitos de elegibilidad para el reembolso de la matrícula. También entiendo que el reembolso es <strong>solo por matrícula o registro</strong>. No se me reembolsará ningún otro gasto asociado al mismo. <a href="https://app.humand.co/library/1142583" target="_blank">Ver condiciones completas</a></label>
+      </div>
+      <span class="emsg" id="echeck">Debes aceptar los términos para continuar</span>
+      <div class="fld" style="margin-bottom:14px;">
+        <label>Firma <span>*</span></label>
+        <div class="firma-wrap">
+          <canvas id="firma-canvas"></canvas>
+          <div class="firma-actions">
+            <button onclick="clearFirma()">Borrar firma</button>
+            <span style="font-size:11px;color:var(--text3);margin-left:auto;align-self:center;">Dibuja tu firma arriba</span>
+          </div>
+        </div>
+        <span class="emsg" id="efirma">Debes incluir tu firma</span>
+      </div>
+      <div class="alert info">
+        <span class="alert-icon">💡</span>
+        <div>Recibirás un correo de confirmación al instante. El equipo de People Connect revisará tu solicitud y te notificará pronto.</div>
+      </div>
+      <button class="sbtn" id="sbtn" onclick="SUB()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Enviar solicitud
+      </button>
+    </div><!-- /form-view -->
+
+    <div id="noeleg-view" style="display:none;">
+      <div class="noeleg">
+        <div class="noeleg-ring">⏳</div>
+        <h3>Casi listo, <span id="ne-nombre"></span></h3>
+        <p>Agradecemos tu interés en el Fondo Crecemos Juntos. Sin embargo, notamos que aún no cumples con el requisito de <strong>1 año de antigüedad</strong> en Connect.<br/><br/>¡Nos emociona saber que quieres crecer! Esperamos verte muy pronto en el programa.</p>
+      </div>
+    </div>
+
+    <div id="succ-view" style="display:none;">
+      <div class="succ">
+        <div class="succ-ring">✓</div>
+        <h3>¡Solicitud enviada!</h3>
+        <p>Gracias, <strong id="succ-nombre"></strong>. Tu postulación para <strong id="succ-curso"></strong> fue registrada.<br/>Revisa tu correo <strong id="succ-email"></strong> — ya te llegó la confirmación.<br/>Te notificaremos el resultado pronto.</p>
+      </div>
+    </div>
+  </div><!-- /tab-form -->
+
+  <!-- INFO TAB -->
+  <div class="pnl" id="tab-info">
+    <p class="fsec">Condiciones del fondo</p>
+    <div class="cond-list">
+      <div class="cond-item"><div class="cond-icon">🎓</div><div><h4>Institución acreditada</h4><p>El curso debe dictarse en una escuela técnica, universidad o plataforma con acreditación reconocida.</p></div></div>
+      <div class="cond-item"><div class="cond-icon">📅</div><div><h4>Antigüedad mínima</h4><p>Debes tener al menos <strong>1 año de antigüedad</strong> en Connect. Una solicitud por año calendario, no acumulable.</p></div></div>
+      <div class="cond-item"><div class="cond-icon">💵</div><div><h4>Monto máximo</h4><p>Hasta <strong>$1,500 USD</strong> por solicitud. El presupuesto semestral es de $8,750 USD para cursos de IA y $8,750 USD para desarrollo profesional.</p></div></div>
+      <div class="cond-item"><div class="cond-icon">💼</div><div><h4>Relevancia al rol</h4><p>El programa debe estar relacionado con tu cargo actual o representar una oportunidad clara de crecimiento profesional.</p></div></div>
+      <div class="cond-item"><div class="cond-icon">⏱</div><div><h4>Proceso de revisión</h4><p>Pronto recibirás información sobre tu solicitud.</p></div></div>
+      <div class="cond-item"><div class="cond-icon">📋</div><div><h4>Reembolso solo por matrícula</h4><p>El reembolso cubre únicamente matrícula o registro. No se reembolsan gastos adicionales (libros, materiales, etc.).</p></div></div>
+    </div>
+    <a href="https://app.humand.co/library/1142583" target="_blank" class="humand-btn">📚 Ver política completa en Humand →</a>
+  </div>
+
+  <!-- ADMIN TAB -->
+  <div class="pnl" id="tab-admin">
+    <div id="admin-lock-div">
+      <div class="admin-lock-wrap">
+        <div class="lock-icon">🔐</div>
+        <h3>Acceso People Connect</h3>
+        <p>Vista exclusiva para el equipo de People Connect y supervisión regional.</p>
+        <div class="pin-row">
+          <input class="pin-inp" type="password" id="pin" placeholder="••••••" maxlength="10" onkeydown="if(event.key==='Enter')UNLOCK()"/>
+          <button class="pin-btn" onclick="UNLOCK()">Ingresar</button>
+        </div>
+        <span class="pin-err" id="pin-err">Contraseña incorrecta.</span>
+      </div>
+    </div>
+    <div id="admin-panel" style="display:none;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem;">
+        <div class="admin-banner" style="flex:1;margin:0;">🛡 Vista administrador · Equipo People Connect</div>
+        <button class="admin-out" onclick="LOGOUT()">✕ Salir</button>
+      </div>
+      <div class="sheet-link">
+        <p>Datos en vivo desde el Google Sheet. Se actualiza cada 60 segundos automáticamente.</p>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;">
+          <a href="https://docs.google.com/spreadsheets/d/1o1UPFR90eKt9wvM9vlfBI_k6KQFsHmiDxd3l27aPdSs/edit" target="_blank">📊 Abrir Sheet completo →</a>
+          <button onclick="loadMetrics()" style="background:none;border:1px solid var(--border);border-radius:var(--r);padding:8px 16px;font-family:var(--ff);font-size:12px;cursor:pointer;color:var(--text2);display:inline-flex;align-items:center;gap:5px;">🔄 Actualizar ahora</button>
+        </div>
+        <p id="admin-metrics-note" style="display:none;font-size:11px;color:#f59e0b;margin-top:8px;">⚠️ Para ver datos en vivo, publica el Sheet: Archivo → Compartir → Publicar en la web → Todo el documento → Publicar</p>
+      </div>
+      <p class="sec">Resumen regional</p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-l">Total solicitudes</div><div class="kpi-v accent" id="k-total">—</div><div class="kpi-sub">5 países</div></div>
+        <div class="kpi"><div class="kpi-l">Aprobadas</div><div class="kpi-v green" id="k-apro">—</div><div class="kpi-sub" id="k-apro-p">—</div></div>
+        <div class="kpi"><div class="kpi-l">Pendientes</div><div class="kpi-v" id="k-pend">—</div><div class="kpi-sub">En revisión</div></div>
+        <div class="kpi"><div class="kpi-l">Rechazadas</div><div class="kpi-v" style="color:#ef4444" id="k-rech">—</div><div class="kpi-sub" id="k-rech-p">—</div></div>
+        <div class="kpi"><div class="kpi-l">No elegibles</div><div class="kpi-v" style="color:#f59e0b" id="k-noeleg">—</div><div class="kpi-sub">Antigüedad</div></div>
+      </div>
+      <p class="sec">Inversión semestral</p>
+      <div class="budget-bars">
+        <div class="bbar-item">
+          <div class="bbar-top"><span>IA</span><strong id="b-ia-txt">$0 / $8,750 USD</strong></div>
+          <div class="bbar"><div class="bbar-fill" id="b-ia-bar" style="width:0%;background:var(--cj);"></div></div>
+          <div class="bbar-lbl"><span id="b-ia-pct">0%</span><span>Tope: $8,750 USD</span></div>
+        </div>
+        <div class="bbar-item">
+          <div class="bbar-top"><span>Desarrollo profesional</span><strong id="b-pro-txt">$0 / $8,750 USD</strong></div>
+          <div class="bbar"><div class="bbar-fill" id="b-pro-bar" style="width:0%;background:#3b82f6;"></div></div>
+          <div class="bbar-lbl"><span id="b-pro-pct">0%</span><span>Tope: $8,750 USD</span></div>
+        </div>
+      </div>
+      <p class="sec">Ejecución real vs solicitado</p>
+      <div class="budget-bars">
+        <div class="bbar-item">
+          <div class="bbar-top"><span>IA — Ejecución real</span><strong id="ej-ia-txt">$0 USD</strong></div>
+          <div class="bbar"><div class="bbar-fill" id="ej-ia-bar" style="width:0%;background:#001d3d;"></div></div>
+          <div class="bbar-lbl"><span id="ej-ia-pct">0% ejecutado</span><span id="ej-ia-delta"></span></div>
+        </div>
+        <div class="bbar-item">
+          <div class="bbar-top"><span>Desarrollo — Ejecución real</span><strong id="ej-pro-txt">$0 USD</strong></div>
+          <div class="bbar"><div class="bbar-fill" id="ej-pro-bar" style="width:0%;background:#3b82f6;"></div></div>
+          <div class="bbar-lbl"><span id="ej-pro-pct">0% ejecutado</span><span id="ej-pro-delta"></span></div>
+        </div>
+      </div>
+      <p class="sec">Distribución y comportamiento</p>
+      <div class="chart-row">
+        <div class="chart-box"><h4>Solicitudes por tipo</h4><div style="height:160px;position:relative;"><canvas id="chart-tipo"></canvas></div></div>
+        <div class="chart-box"><h4>Por país</h4><div style="height:160px;position:relative;"><canvas id="chart-pais"></canvas></div></div>
+      </div>
+      <p class="sec">Detalle por país</p>
+      <div class="country-grid" id="country-grid"></div>
+      <div class="divider"></div>
+      <p class="sec">Acciones</p>
+      <div class="wbox">
+        <h4>🔒 Cerrar inscripciones y enviar a DH</h4>
+        <p>Envía el compilado de solicitudes a cada gerente de People por país para revisión.</p>
+        <button class="abt" onclick="CERRAR_INSCRIPCIONES()" id="btn-cerrar" style="background:#001d3d;">Cerrar inscripciones y enviar a DH</button>
+        <div class="smsg" id="msg-cerrar"></div>
+      </div>
+      <div class="wbox">
+        <h4>💰 Registrar ejecución real</h4>
+        <p>Ingresa el monto real ejecutado por país.</p>
+        <div id="msg-ej" class="smsg"></div>
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-radius:8px;overflow:hidden;border:1px solid var(--border2);margin-bottom:10px;">
+          <tr style="background:var(--cj2);">
+            <th style="padding:8px 12px;font-size:11px;color:#fff;text-align:left;font-weight:600;">País</th>
+            <th style="padding:8px 12px;font-size:11px;color:#fff;text-align:center;font-weight:600;">IA (USD)</th>
+            <th style="padding:8px 12px;font-size:11px;color:#fff;text-align:center;font-weight:600;">Desarrollo (USD)</th>
+          </tr>
+          <tr style="background:#fff;border-bottom:1px solid var(--border2);"><td style="padding:8px 12px;font-size:12px;font-weight:600;">🇨🇴 Colombia</td><td style="padding:6px 8px;"><input type="number" id="ej-Colombia-IA" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('Colombia','IA',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td><td style="padding:6px 8px;"><input type="number" id="ej-Colombia-Pro" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('Colombia','Desarrollo profesional',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td></tr>
+          <tr style="background:#f9f8f7;border-bottom:1px solid var(--border2);"><td style="padding:8px 12px;font-size:12px;font-weight:600;">🇨🇷 Costa Rica</td><td style="padding:6px 8px;"><input type="number" id="ej-CostaRica-IA" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('Costa Rica','IA',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td><td style="padding:6px 8px;"><input type="number" id="ej-CostaRica-Pro" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('Costa Rica','Desarrollo profesional',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td></tr>
+          <tr style="background:#fff;border-bottom:1px solid var(--border2);"><td style="padding:8px 12px;font-size:12px;font-weight:600;">🇵🇦 Panamá</td><td style="padding:6px 8px;"><input type="number" id="ej-Panama-IA" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('Panamá','IA',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td><td style="padding:6px 8px;"><input type="number" id="ej-Panama-Pro" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('Panamá','Desarrollo profesional',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td></tr>
+          <tr style="background:#f9f8f7;border-bottom:1px solid var(--border2);"><td style="padding:8px 12px;font-size:12px;font-weight:600;">🇵🇷 Puerto Rico</td><td style="padding:6px 8px;"><input type="number" id="ej-PuertoRico-IA" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('Puerto Rico','IA',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td><td style="padding:6px 8px;"><input type="number" id="ej-PuertoRico-Pro" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('Puerto Rico','Desarrollo profesional',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td></tr>
+          <tr style="background:#fff;border-bottom:1px solid var(--border2);"><td style="padding:8px 12px;font-size:12px;font-weight:600;">🇲🇽 México</td><td style="padding:6px 8px;"><input type="number" id="ej-Mexico-IA" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('México','IA',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td><td style="padding:6px 8px;"><input type="number" id="ej-Mexico-Pro" min="0" placeholder="0" oninput="recalcTotalesEjec();autoGuardarEjecucion('México','Desarrollo profesional',this.value)" style="width:100%;font-family:var(--ff);font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:right;background:var(--bg);"></td></tr>
+          <tr style="background:#f0ede8;"><td style="padding:8px 12px;font-size:12px;font-weight:700;color:var(--cj2);">TOTAL REGIONAL</td><td style="padding:8px 12px;font-size:13px;font-weight:700;color:var(--cj);text-align:right;" id="ej-total-IA">$0 USD</td><td style="padding:8px 12px;font-size:13px;font-weight:700;color:#3b82f6;text-align:right;" id="ej-total-Pro">$0 USD</td></tr>
+        </table>
+      </div>
+      <div class="wbox">
+        <h4>📊 Enviar informe a directivos</h4>
+        <p>Envía el informe completo con solicitudes, aprobaciones, inversión solicitada vs ejecución real. <strong>Solo enviar cuando todas las gerentes hayan registrado su ejecución real.</strong></p>
+        <button class="abt" onclick="ENVIAR_INFORME()" id="btn-informe" style="background:#001d3d;">Confirmar y enviar informe</button>
+        <div class="smsg" id="msg-informe"></div>
+      </div>
+      <div class="wbox">
+        <h4>⏰ Recordatorio a líderes pendientes</h4>
+        <p>Envía un recordatorio a líderes con solicitudes sin respuesta por más de 2 días.</p>
+        <button class="abt" onclick="RECORDATORIO()" id="btn-rec">Enviar recordatorio</button>
+        <div class="smsg" id="msg-rec"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ══ CAMBIO 1: URL correcta del backend v12 ══
+const WEBAPP = 'https://script.google.com/macros/s/AKfycbzdq0K61kGq7ns_eAR13jle-s5dsqKCNd_Tl1wipChPlMbZjxaN6xh__9M4sEofVDHD/exec';
+const PASS   = 'DH2026';
+const FLAGS  = {'Colombia':'🇨🇴','Costa Rica':'🇨🇷','Panamá':'🇵🇦','Puerto Rico':'🇵🇷','México':'🇲🇽'};
+let esIA = true, firmaTocada = false, charts = {};
+
+function T(id, el) {
+  document.querySelectorAll('.pnl').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('tab-' + id).classList.add('on');
+  el.classList.add('on');
+}
+
+function setIA(v) {
+  esIA = v;
+  document.getElementById('opt-ia').classList.toggle('on', v);
+  document.getElementById('opt-noia').classList.toggle('on', !v);
+}
+
+// Firma
+const canvas = document.getElementById('firma-canvas');
+const ctx = canvas.getContext('2d');
+let drawing = false;
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth; canvas.height = 120;
+  ctx.strokeStyle = '#001d3d'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+canvas.addEventListener('mousedown',  e => { drawing=true; ctx.beginPath(); ctx.moveTo(pos(e).x,pos(e).y); });
+canvas.addEventListener('mousemove',  e => { if(!drawing)return; ctx.lineTo(pos(e).x,pos(e).y); ctx.stroke(); firmaTocada=true; });
+canvas.addEventListener('mouseup',    () => drawing=false);
+canvas.addEventListener('mouseleave', () => drawing=false);
+canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing=true; const t=e.touches[0]; ctx.beginPath(); ctx.moveTo(pos(t).x,pos(t).y); });
+canvas.addEventListener('touchmove',  e => { e.preventDefault(); if(!drawing)return; const t=e.touches[0]; ctx.lineTo(pos(t).x,pos(t).y); ctx.stroke(); firmaTocada=true; });
+canvas.addEventListener('touchend',   e => { e.preventDefault(); drawing=false; });
+function pos(e) { const r=canvas.getBoundingClientRect(); return {x:(e.clientX||e.pageX)-r.left,y:(e.clientY||e.pageY)-r.top}; }
+function clearFirma() { ctx.clearRect(0,0,canvas.width,canvas.height); firmaTocada=false; }
+
+function checkEleg() {
+  const ing = document.getElementById('fingreso').value;
+  if (!ing) return;
+  const meses = (new Date()-new Date(ing))/(1000*60*60*24*30.4);
+  document.getElementById('warn-antiguedad').style.display = meses < 12 ? 'flex' : 'none';
+}
+document.getElementById('fingreso').addEventListener('change', checkEleg);
+document.getElementById('fsolicitud').value = new Date().toISOString().split('T')[0];
+
+function gv(id) { return document.getElementById(id).value.trim(); }
+function se(id, show) {
+  const e = document.getElementById('e'+id);
+  const i = document.getElementById('f'+id) || document.getElementById(id);
+  if (e) e.classList.toggle('show', show);
+  if (i) i.classList.toggle('err', show);
+  return show;
+}
+
+async function SUB() {
+  const ingStr = document.getElementById('fingreso').value;
+  if (ingStr) {
+    const meses = (new Date()-new Date(ingStr))/(1000*60*60*24*30.4);
+    if (meses < 12) {
+      document.getElementById('ne-nombre').textContent = gv('fn');
+      document.getElementById('form-view').style.display  = 'none';
+      document.getElementById('noeleg-view').style.display = 'block';
+      fetch(WEBAPP, {method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},
+        body:JSON.stringify({action:'noElegible',pass:PASS,datos:buildDatos()})});
+      return;
+    }
+  }
+  const errs = [
+    se('fn',    !gv('fn')),
+    se('fe',    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gv('fe'))),
+    se('fp',    !gv('fp')),
+    se('farea', !gv('farea')),
+    se('fcargo',!gv('fcargo')),
+    se('fingreso',!document.getElementById('fingreso').value),
+    se('fsupervisor',!gv('fsupervisor')),
+    se('fmotivacion',!gv('fmotivacion')),
+    se('fcurso',!gv('fcurso')),
+    se('finst', !gv('finst')),
+    se('finicio',!document.getElementById('finicio').value),
+    se('ffin',  !document.getElementById('ffin').value),
+    se('fmonto',!gv('fmonto')||isNaN(+gv('fmonto'))||+gv('fmonto')>1500||+gv('fmonto')<=0),
+    se('doclink', !gv('fdoclink') || gv('fdoclink').indexOf('http') === -1),
+  ];
+  const chk = document.getElementById('fcheck');
+  if (!chk.checked) { document.getElementById('echeck').classList.add('show'); errs.push(true); }
+  else              { document.getElementById('echeck').classList.remove('show'); }
+  if (!firmaTocada) { document.getElementById('efirma').classList.add('show'); errs.push(true); }
+  else              { document.getElementById('efirma').classList.remove('show'); }
+  if (errs.some(Boolean)) {
+    const first = document.querySelector('.err.show') || document.querySelector('.emsg.show');
+    if (first) first.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  const btn = document.getElementById('sbtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div> Enviando solicitud...';
+
+  try {
+    await fetch(WEBAPP, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify({action:'submitForm', pass:PASS, datos:buildDatos()})
+    });
+    document.getElementById('succ-nombre').textContent = gv('fn');
+    document.getElementById('succ-curso').textContent  = gv('fcurso');
+    document.getElementById('succ-email').textContent  = gv('fe');
+    document.getElementById('form-view').style.display  = 'none';
+    document.getElementById('succ-view').style.display  = 'block';
+  } catch(e) {
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Enviar solicitud';
+    alert('Error de conexión. Verifica tu internet e intenta de nuevo.');
+  }
+}
+
+function buildDatos() {
+  const fi = document.getElementById('finicio').value;
+  const ff = document.getElementById('ffin').value;
+  const meses = fi && ff ? Math.round((new Date(ff)-new Date(fi))/(1000*60*60*24*30.4))+' meses' : '';
+  return {
+    ts:           new Date().toLocaleString('es-CO'),
+    nombre:       gv('fn'),
+    correo:       gv('fe'),
+    email:        gv('fe'),
+    pais:         gv('fp'),
+    area:         gv('farea'),
+    cargo:        gv('fcargo'),
+    supervisor:   gv('fsupervisor'),
+    supervisorEmail: document.getElementById('fsupervisor-email').value || '',
+    fechaIngreso: document.getElementById('fingreso').value,
+    fechaSolicitud: document.getElementById('fsolicitud').value,
+    motivacion:   gv('fmotivacion'),
+    tipo:         esIA ? 'IA' : 'Desarrollo profesional',
+    tipoCurso:    esIA ? 'IA' : 'Desarrollo profesional',
+    curso:        gv('fcurso'),
+    nombreCurso:  gv('fcurso'),
+    inst:         gv('finst'),
+    institucion:  gv('finst'),
+    fechaInicio:  fi,
+    fechaFin:     ff,
+    duracion:     meses,
+    monto:        parseFloat(gv('fmonto')) || 0,
+    justificacion: gv('fmotivacion'),
+    observaciones: gv('fobs'),
+    docLink:      gv('fdoclink') || '',
+  };
+}
+
+// ── ADMIN
+function UNLOCK() {
+  if(document.getElementById('pin').value===PASS){
+    document.getElementById('admin-lock-div').style.display='none';
+    document.getElementById('admin-panel').style.display='block';
+    document.getElementById('pin-err').classList.remove('show');
+    loadMetrics();
+  }else{document.getElementById('pin-err').classList.add('show');document.getElementById('pin').value='';}
+}
+function LOGOUT(){document.getElementById('admin-panel').style.display='none';document.getElementById('admin-lock-div').style.display='block';document.getElementById('pin').value='';}
+
+async function loadMetrics() {
+  const SHEET_ID='1o1UPFR90eKt9wvM9vlfBI_k6KQFsHmiDxd3l27aPdSs';
+  const paises=['Colombia','Costa Rica','Panamá','Puerto Rico','México'];
+  const note=document.getElementById('admin-metrics-note');
+  try {
+    const res=await fetch('https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&sheet=Colombia',{signal:AbortSignal.timeout(4000)});
+    if(!res.ok)throw new Error('not published');
+    const txt=await res.text();
+    if(txt.includes('accounts.google.com'))throw new Error('redirect');
+    if(note)note.style.display='none';
+    await loadFromGViz(SHEET_ID,paises);
+  } catch(e){
+    if(note)note.style.display='block';
+    buildCharts({total:0,ai:0,pro:0,aprobados:0,rechazados:0,pendientes:0,montoTotal:0,montoIA:0,montoPro:0,porPais:{},topeIA:8750,topePro:8750});
+  }
+}
+
+async function loadFromGViz(SHEET_ID,paises) {
+  var m={total:0,ai:0,pro:0,aprobados:0,rechazados:0,pendientes:0,montoTotal:0,montoIA:0,montoPro:0,porPais:{},topeIA:8750,topePro:8750};
+  for(var pi=0;pi<paises.length;pi++){
+    var pais=paises[pi];
+    try{
+      var url='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&sheet='+encodeURIComponent(pais)+'&t='+Date.now();
+      var resp=await fetch(url); var txt=await resp.text();
+      if(txt.indexOf('accounts.google.com')>-1)continue;
+      var js=txt.indexOf('{'),je=txt.lastIndexOf('}');if(js<0)continue;
+      var gviz=JSON.parse(txt.substring(js,je+1));
+      if(!gviz.table||!gviz.table.rows)continue;
+      var pt=0,pa=0,ap=0,re=0,pe=0,mo=0;
+      for(var ri=0;ri<gviz.table.rows.length;ri++){
+        var row=gviz.table.rows[ri]; if(!row.c)continue;
+        var nombre=row.c[1]&&row.c[1].v; if(!nombre)continue;
+        if(nombre==='Nombre completo')continue;
+        pt++;m.total++;
+        var tipo=((row.c[9]&&row.c[9].v)||'').toString().toLowerCase();
+        var monto=parseFloat((row.c[14]&&row.c[14].v)||0)||0;
+        var eIA=tipo.indexOf('ia')>-1||tipo.indexOf('inteligencia')>-1;
+        if(eIA){pa++;m.ai++;m.montoIA+=monto;}else{m.pro++;m.montoPro+=monto;}
+        mo+=monto;m.montoTotal+=monto;
+        var est=((row.c[16]&&row.c[16].v)||'').toString();
+        if(est.indexOf('Aprobado')>-1&&est.indexOf('Pendiente')===-1){ap++;m.aprobados++;}
+        else if(est.indexOf('Rechazado')>-1){re++;m.rechazados++;}
+        else{pe++;m.pendientes++;}
+      }
+      m.porPais[pais]={total:pt,ai:pa,pro:pt-pa,aprobados:ap,rechazados:re,pendientes:pe,monto:mo};
+    }catch(err){console.log('Error',pais,err);}
+  }
+  document.getElementById('k-total').textContent=m.total;
+  document.getElementById('k-apro').textContent=m.aprobados;
+  document.getElementById('k-apro-p').textContent=m.total?Math.round(m.aprobados/m.total*100)+'%':'0%';
+  document.getElementById('k-pend').textContent=m.pendientes;
+  document.getElementById('k-rech').textContent=m.rechazados;
+  document.getElementById('k-rech-p').textContent=m.total?Math.round(m.rechazados/m.total*100)+'%':'0%';
+  if(document.getElementById('k-noeleg'))document.getElementById('k-noeleg').textContent=m.noElegibles||0;
+  buildCharts(m);
+}
+
+function buildCharts(m){
+  var CJ='#f15b2b',NV='#001d3d',BL='#3b82f6';
+  var paises=['Colombia','Costa Rica','Panamá','Puerto Rico','México'];
+  if(charts.tipo)charts.tipo.destroy();if(charts.pais)charts.pais.destroy();
+  var opts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#aaa'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#aaa'},grid:{color:'rgba(0,0,0,0.05)'}}}};
+  charts.tipo=new Chart(document.getElementById('chart-tipo'),{type:'doughnut',data:{labels:['IA','Desarrollo'],datasets:[{data:[m.ai||0,m.pro||0],backgroundColor:[CJ,NV],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10}}},cutout:'65%'}});
+  charts.pais=new Chart(document.getElementById('chart-pais'),{type:'bar',data:{labels:paises.map(function(p){return p.substring(0,3);}),datasets:[{data:paises.map(function(p){return m.porPais&&m.porPais[p]?m.porPais[p].total:0;}),backgroundColor:CJ,borderRadius:4}]},options:opts});
+  var topeIA=m.topeIA||8750,topePro=m.topePro||8750,usadoIA=m.montoIA||0,usadoPro=m.montoPro||0;
+  var pctIA=Math.min(100,Math.round(usadoIA/topeIA*100)),pctPro=Math.min(100,Math.round(usadoPro/topePro*100));
+  document.getElementById('b-ia-bar').style.width=pctIA+'%';document.getElementById('b-pro-bar').style.width=pctPro+'%';
+  document.getElementById('b-ia-pct').textContent=pctIA+'%';document.getElementById('b-pro-pct').textContent=pctPro+'%';
+  document.getElementById('b-ia-txt').textContent='$'+usadoIA.toLocaleString()+' / $'+topeIA.toLocaleString()+' USD';
+  document.getElementById('b-pro-txt').textContent='$'+usadoPro.toLocaleString()+' / $'+topePro.toLocaleString()+' USD';
+  document.getElementById('b-ia-bar').style.background=pctIA>=100?'#ef4444':pctIA>=80?'#f59e0b':CJ;
+  document.getElementById('b-pro-bar').style.background=pctPro>=100?'#ef4444':pctPro>=80?'#f59e0b':BL;
+  var ejIA=m.ejecucionIA||0,ejPro=m.ejecucionPro||0;
+  var pctEjIA=topeIA>0?Math.min(100,Math.round(ejIA/topeIA*100)):0;
+  var pctEjPro=topePro>0?Math.min(100,Math.round(ejPro/topePro*100)):0;
+  if(document.getElementById('ej-ia-bar')){
+    document.getElementById('ej-ia-bar').style.width=pctEjIA+'%';document.getElementById('ej-pro-bar').style.width=pctEjPro+'%';
+    document.getElementById('ej-ia-txt').textContent='$'+ejIA.toLocaleString()+' USD';document.getElementById('ej-pro-txt').textContent='$'+ejPro.toLocaleString()+' USD';
+    document.getElementById('ej-ia-pct').textContent=pctEjIA+'% del tope ejecutado';document.getElementById('ej-pro-pct').textContent=pctEjPro+'% del tope ejecutado';
+    var dIA=usadoIA-ejIA,dPro=usadoPro-ejPro;
+    document.getElementById('ej-ia-delta').textContent=dIA>0?'\u25bc $'+dIA.toLocaleString()+' ahorro':dIA<0?'\u25b2 Sobrecosto $'+Math.abs(dIA).toLocaleString():'';
+    document.getElementById('ej-pro-delta').textContent=dPro>0?'\u25bc $'+dPro.toLocaleString()+' ahorro':dPro<0?'\u25b2 Sobrecosto $'+Math.abs(dPro).toLocaleString():'';
+  }
+  var cg=document.getElementById('country-grid');if(!cg)return;cg.innerHTML='';
+  paises.forEach(function(p){var d=(m.porPais&&m.porPais[p])||{total:0,aprobados:0,ai:0,monto:0};var pct=d.total>0?Math.round(d.aprobados/d.total*100):0;cg.innerHTML+='<div class="cc"><div class="cc-flag">'+(FLAGS[p]||'')+'</div><div class="cc-name">'+p+'</div><div class="cc-bar"><div class="cc-fill" style="width:'+pct+'%"></div></div><div class="cc-stats"><span><b>'+d.total+'</b> total</span><span style="color:var(--cj)"><b>'+(d.ai||0)+'</b> IA</span></div></div>';});
+}
+
+function recalcTotalesEjec(){
+  var keys=['Colombia','CostaRica','Panama','PuertoRico','Mexico'],tIA=0,tPro=0;
+  keys.forEach(function(k){
+    var elIA=document.getElementById('ej-'+k+'-IA'),elPro=document.getElementById('ej-'+k+'-Pro');
+    tIA+=(elIA?parseFloat(elIA.value)||0:0);tPro+=(elPro?parseFloat(elPro.value)||0:0);
+  });
+  var tI=document.getElementById('ej-total-IA'),tP=document.getElementById('ej-total-Pro');
+  if(tI)tI.textContent='$'+tIA.toLocaleString()+' USD';if(tP)tP.textContent='$'+tPro.toLocaleString()+' USD';
+  var pIA=Math.min(100,Math.round(tIA/8750*100)),pPro=Math.min(100,Math.round(tPro/8750*100));
+  if(document.getElementById('ej-ia-bar')){
+    document.getElementById('ej-ia-bar').style.width=pIA+'%';document.getElementById('ej-pro-bar').style.width=pPro+'%';
+    document.getElementById('ej-ia-pct').textContent=pIA+'% del tope ejecutado';document.getElementById('ej-pro-pct').textContent=pPro+'% del tope ejecutado';
+    document.getElementById('ej-ia-txt').textContent='$'+tIA.toLocaleString()+' USD';document.getElementById('ej-pro-txt').textContent='$'+tPro.toLocaleString()+' USD';
+    document.getElementById('ej-ia-bar').style.background=pIA>=100?'#ef4444':pIA>=80?'#f59e0b':'#001d3d';
+    document.getElementById('ej-pro-bar').style.background=pPro>=100?'#ef4444':pPro>=80?'#f59e0b':'#3b82f6';
+  }
+}
+
+var _ejTimer={};
+function autoGuardarEjecucion(pais,tipo,monto){
+  if(!monto||isNaN(parseFloat(monto)))return;
+  var key=pais+tipo;if(_ejTimer[key])clearTimeout(_ejTimer[key]);
+  _ejTimer[key]=setTimeout(function(){
+    fetch(WEBAPP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'actualizarEjecucion',pass:PASS,pais:pais,tipo:tipo,monto:parseFloat(monto)})});
+    var msg=document.getElementById('msg-ej');if(msg){msg.textContent='\u2705 Guardado: '+pais+' / '+tipo+' / $'+parseFloat(monto).toLocaleString()+' USD';msg.className='smsg ok';}
+  },800);
+}
+
+async function CERRAR_INSCRIPCIONES(){
+  if(!confirm('\u00bfConfirmas cerrar las inscripciones y enviar el compilado a las gerentes DH?'))return;
+  var btn=document.getElementById('btn-cerrar'),msg=document.getElementById('msg-cerrar');
+  btn.disabled=true;btn.textContent='Enviando...';
+  await fetch(WEBAPP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'cerrarInscripciones',pass:PASS})});
+  setTimeout(function(){btn.disabled=false;btn.textContent='Cerrar inscripciones y enviar a DH';msg.textContent='\u2705 Compilados enviados a todas las gerentes DH.';msg.className='smsg ok';},2500);
+}
+
+async function ENVIAR_INFORME(){
+  if(!confirm('\u00bfConfirmas enviar el informe a los directivos?'))return;
+  var btn=document.getElementById('btn-informe'),msg=document.getElementById('msg-informe');
+  btn.disabled=true;btn.textContent='Enviando informe...';
+  await fetch(WEBAPP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'enviarInforme',pass:PASS})});
+  setTimeout(function(){btn.disabled=false;btn.textContent='Confirmar y enviar informe';msg.textContent='\u2705 Informe enviado correctamente.';msg.className='smsg ok';},2500);
+}
+
+async function RECORDATORIO(){
+  document.getElementById('btn-rec').disabled=true;
+  await fetch(WEBAPP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'recordatorio',pass:PASS})});
+  setTimeout(function(){document.getElementById('btn-rec').disabled=false;var msg=document.getElementById('msg-rec');msg.textContent='\u2705 Recordatorios enviados.';msg.className='smsg ok';},2000);
+}
+
+// ── Supervisor autocomplete (idéntico al original)
+var SUPERVISORES=[
+  {name:"Alee-Marie Pérez Serrano",email:"alee.perez@connect.inc"},
+  {name:"Andrea Vargas Valverde",email:"andrea.vargas@connect.inc"},
+  {name:"Andrés Masís Terán",email:"andres.masis@connect.inc"},
+  {name:"Angel Torres Leon",email:"angel.torres@connect.inc"},
+  {name:"Antonio Ortiz Marti",email:"antonio.ortiz@connect.inc"},
+  {name:"Carlos Nieves Cruz",email:"carlos.nieves@connect.inc"},
+  {name:"Cesar Rodríguez",email:"cesar.rodriguez@connect.inc"},
+  {name:"David Chacón Cordero",email:"david.chacon@connect.inc"},
+  {name:"Eduardo Portilla",email:"eduardo.portilla@connect.inc"},
+  {name:"Eric VanDer Dijs",email:"eric.vander@connect.inc"},
+  {name:"Erik Flores León",email:"erik.flores@connect.inc"},
+  {name:"Erving Calderón Artiga",email:"erving.calderon@connect.inc"},
+  {name:"Ever Ramos Reyes",email:"ever.ramos@connect.inc"},
+  {name:"Fernando Dengo Garrón",email:"fernando.dengo@connect.inc"},
+  {name:"Franklin Figueroa",email:"franklin.figueroa@connect.inc"},
+  {name:"Gabriel Briceño Hernández",email:"gabriel.briceno@connect.inc"},
+  {name:"Gabriela Collazo Rosado",email:"gabriela.collazo@connect.inc"},
+  {name:"Gustavo Salazar Meneses",email:"gustavo.salazar@connect.inc"},
+  {name:"Hillary Bustamante Solano",email:"hillary.bustamante@connect.inc"},
+  {name:"Johnier Madrigal Carmona",email:"johnier.madrigal@connect.inc"},
+  {name:"Jonatan Scaglia",email:"jonatan.scaglia@connect.inc"},
+  {name:"Jorge Marín",email:"jorge.marin@connect.inc"},
+  {name:"Juan Alameda Irizarry",email:"juan.alameda@connect.inc"},
+  {name:"Julio Villafañe Flores",email:"julio.villafane@connect.inc"},
+  {name:"Lesly Castañeda Ladino",email:"lesly.castaneda@connect.inc"},
+  {name:"Lionel Peralta Quirós",email:"lionel.peralta@connect.inc"},
+  {name:"Luis Abadía",email:"luis.abadia@connect.inc"},
+  {name:"Luis Fernando Leal Chávez",email:"fernando.leal@connect.inc"},
+  {name:"Luis Miguel Mape Arrollo",email:"luis.mape@connect.inc"},
+  {name:"Andrea Satizabal",email:"andrea.satizabal@connect.inc"},
+  {name:"Gabriela Campos",email:"gabriela.campos@connect.inc"},
+  {name:"Mariela Morales Sonera",email:"mariela.morales@connect.inc"},
+  {name:"Maycol Castillo",email:"maycol.castillo@connect.inc"},
+  {name:"Milford Esna Morales",email:"milford.esna@connect.inc"},
+  {name:"Mónica Escasena",email:"monica.escasena@connect.inc"},
+  {name:"Natalia Cermeño",email:"natalia.cermeno@connect.inc"},
+  {name:"Orlando Bonilla",email:"orlando.bonilla@connect.inc"},
+  {name:"Paula Jiménez Chavarría",email:"paula.jimenez@connect.inc"},
+  {name:"Rossy García Alvarado",email:"rossy.garcia@connect.inc"},
+  {name:"Sebastian Abril Rodriguez",email:"sebastian.abril@connect.inc"},
+  {name:"Sebastian Siachoque Gaete",email:"sebastian.siachoque@connect.inc"},
+  {name:"Sheilla Contreras Calderón",email:"sheilla.contreras@connect.inc"},
+  {name:"Tommy Marín",email:"tommy.marin@connect.inc"},
+  {name:"Yanelly Nobrega",email:"yanelly.nobrega@connect.inc"},
+  {name:"Yoilin Mora Cordero",email:"yoilin.mora@connect.inc"},
+  {name:"Marcela Villabón",email:"marcela.villabon@connect.inc"},
+  {name:"Marcela Villabon",email:"marcela.villabon@connect.inc"},
+  {name:"Carolina Amaya",email:"carolina.amaya@connect.inc"},
+  {name:"Giancarlo Benavides",email:"giancarlo.benavides@connect.inc"},
+  {name:"Karen Gutiérrez",email:"karen.gutierrez@connect.inc"},
+  {name:"Laura Herrera",email:"laura.herrera@connect.inc"},
+  {name:"Natalia Villegas",email:"natalia.villegas@connect.inc"},
+  {name:"Sebastian Gutiérrez",email:"sebastian.gutierrez@connect.inc"},
+  {name:"William Duque",email:"william.duque@connect.inc"},
+  {name:"Amanda Martinez",email:"amanda.martinez@connect.inc"},
+  {name:"Sofia Serrano",email:"sofia.serrano@connect.inc"},
+  {name:"Erika Pardo",email:"erika.pardo@connect.inc"},
+  {name:"Oscar Torres",email:"oscar.torres@connect.inc"},
+  {name:"Ivan Galindo",email:"ivan.galindo@connect.inc"},
+  {name:"Eliana Castillo",email:"eliana.castillo@connect.inc"},
+  {name:"Xavier Ardila",email:"xavier.ardila@connect.inc"},
+  {name:"Sorimar Cintron",email:"sorimar.cintron@consoda.com"},
+  {name:"Nicole Ramos",email:"nicole.ramos@connect.inc"},
+  {name:"Daniel Brasa",email:"daniel.brasa@connect.inc"},
+  {name:"Coralys Martínez",email:"coralys.martinez@connect.inc"},
+  {name:"Carlos Nieves",email:"carlos.nieves@connect.inc"},
+  {name:"Rene Delgado",email:"rene.delgado@connect.inc"},
+  {name:"Ernesto Torres",email:"ernesto.torres@connect.inc"}
+];
+
+function buscarSupervisor(val){
+  var list=document.getElementById('sup-list');
+  if(!val||val.length<2){list.style.display='none';return;}
+  var q=val.toLowerCase();
+  var matches=SUPERVISORES.filter(function(s){return s.name.toLowerCase().indexOf(q)>-1;}).slice(0,8);
+  if(!matches.length){list.style.display='none';return;}
+  list.innerHTML='';
+  matches.forEach(function(s){
+    var div=document.createElement('div');
+    div.style.cssText='padding:9px 14px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--border2);background:#fff;';
+    div.innerHTML='<strong>'+s.name+'</strong> <span style="font-size:11px;color:#aaa;">'+s.email+'</span>';
+    div.onmouseover=function(){this.style.background='#f5f2ee';};
+    div.onmouseout=function(){this.style.background='#fff';};
+    div.onclick=function(){selSupervisor(s.name,s.email);};
+    list.appendChild(div);
+  });
+  list.style.display='block';
+}
+function selSupervisor(name,email){
+  document.getElementById('fsupervisor').value=name;
+  document.getElementById('fsupervisor-email').value=email;
+  document.getElementById('sup-list').style.display='none';
+}
+
+// ── Áreas por país (idéntico al original)
+var AREAS_PAIS={
+  'Colombia':['Cabina Home','Home Admin','Cabina Road','Road Admin','Cabina Concierge','TMK - Asesor Comercial','TMK Admin','Previsados','Comercial','Claims / Ajustadores / Inspecciones','Contabilidad y Finanzas','HSE y People','People','IT','Connect One (C1)','Data','Producto y Diseño','Marketing','Calidad y Formador','Service Hub','SODA','Desarrollo / Tech','Home Vanti','Administrativa / Otros'],
+  'Costa Rica':['TMK','SODA','Ingeniería','Carretera / Centro de Contacto','Contabilidad','IT / Infraestructura','Carretera Calidad y Operaciones','Administración','Producto','People','Finanzas'],
+  'Panamá':['Road','Administración','Contabilidad y Finanzas','Proveedores Internos','People'],
+  'Puerto Rico':['Home / Centro de Contacto','Road / Centro de Contacto','Road','SODA / CX y Ventas / TMK','IT','Desarrollo','Contabilidad','Finanzas y Contabilidad Regional','People','Calidad','Comercial'],
+  'México':['Comercial / Administración','Centro de Contacto / QA / Redes','Contabilidad','Finanzas','People','Tecnología','C1','IT']
+};
+function actualizarAreas(){
+  var pais=document.getElementById('fp').value;
+  var select=document.getElementById('farea');
+  select.innerHTML='<option value="">Selecciona tu área</option>';
+  (AREAS_PAIS[pais]||[]).forEach(function(a){var opt=document.createElement('option');opt.value=a;opt.textContent=a;select.appendChild(opt);});
+}
+
+setInterval(function(){
+  if(document.getElementById('admin-panel')&&document.getElementById('admin-panel').style.display!=='none'){loadMetrics();}
+},60000);
+
+// Init
+
+</script>
+</body>
+</html>
